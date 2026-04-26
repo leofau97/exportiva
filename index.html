@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IVA Internazionale — Piano di Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #252a3a;
+    --accent: #e8c84a;
+    --accent2: #4a9eff;
+    --accent3: #ff6b4a;
+    --accent4: #5effa0;
+    --text: #e8eaf2;
+    --muted: #6b7280;
+    --l1: #4a9eff;
+    --l2: #5effa0;
+    --l3: #e8c84a;
+    --l4: #ff6b4a;
+    --l5: #c084fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--text); font-weight: 300; }
+
+  .progress-bar-wrap {
+    flex: 1;
+    max-width: 300px;
+    min-width: 200px;
+  }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* NAV TABS */
+  nav {
+    display: flex;
+    gap: 0;
+    padding: 0 2rem;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 0.9rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    position: relative;
+    bottom: -1px;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN LAYOUT */
+  main { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* OVERVIEW GRID */
+  .overview-hero {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,200,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .overview-hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .overview-hero p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .stat {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* LEVEL CARDS */
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .level-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .level-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .level-card[data-level="1"]::before { background: var(--l1); }
+  .level-card[data-level="2"]::before { background: var(--l2); }
+  .level-card[data-level="3"]::before { background: var(--l3); }
+  .level-card[data-level="4"]::before { background: var(--l4); }
+  .level-card[data-level="5"]::before { background: var(--l5); }
+
+  .level-card:hover {
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+  }
+
+  .level-card[data-level="1"] .level-badge { background: rgba(74,158,255,0.12); color: var(--l1); }
+  .level-card[data-level="2"] .level-badge { background: rgba(94,255,160,0.12); color: var(--l2); }
+  .level-card[data-level="3"] .level-badge { background: rgba(232,200,74,0.12); color: var(--l3); }
+  .level-card[data-level="4"] .level-badge { background: rgba(255,107,74,0.12); color: var(--l4); }
+  .level-card[data-level="5"] .level-badge { background: rgba(192,132,252,0.12); color: var(--l5); }
+
+  .level-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .level-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .weeks-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .timeline-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr 120px;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+    transition: background 0.2s;
+  }
+
+  .timeline-row:last-child { border-bottom: none; }
+  .timeline-row:hover { background: var(--surface2); }
+
+  .week-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .timeline-level {
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .timeline-focus {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .complete-btn {
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .complete-btn:hover { border-color: var(--accent4); color: var(--accent4); }
+  .complete-btn.done { background: rgba(94,255,160,0.1); border-color: var(--accent4); color: var(--accent4); }
+
+  /* LEVEL DETAIL SECTIONS */
+  .level-detail { display: none; }
+  .level-detail.active { display: block; }
+
+  .level-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .level-hero h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .level-hero p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .timeline-row { grid-template-columns: 80px 1fr; }
+    .timeline-row .timeline-focus, .timeline-row .complete-btn { display: none; }
+  }
+
+  /* TOPICS */
+  .topic-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .topic-header {
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .topic-header:hover { background: var(--surface2); }
+
+  .topic-icon {
+    font-size: 1rem;
+    width: 28px;
+    text-align: center;
+  }
+
+  .topic-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .topic-arrow {
+    color: var(--muted);
+    font-size: 0.7rem;
+    transition: transform 0.2s;
+  }
+
+  .topic-header.open .topic-arrow { transform: rotate(90deg); }
+
+  .topic-body {
+    display: none;
+    padding: 0 1.2rem 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .topic-body.open { display: block; }
+
+  .topic-body ul {
+    list-style: none;
+    margin-top: 0.8rem;
+  }
+
+  .topic-body ul li {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .topic-body ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  .topic-body ul li strong { color: var(--text); }
+
+  /* TABLE */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .mini-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .mini-table td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .mini-table td:first-child { color: var(--text); font-weight: 500; }
+  .mini-table tr:last-child td { border-bottom: none; }
+  .mini-table tr:hover td { background: var(--surface2); }
+
+  /* SOURCES SIDEBAR */
+  .sources-panel {
+    position: sticky;
+    top: 130px;
+  }
+
+  .panel-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .panel-title {
+    padding: 0.8rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .source-item {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .source-item:last-child { border-bottom: none; }
+  .source-item:hover { background: var(--surface2); }
+
+  .source-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .source-url {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    word-break: break-all;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .source-url:hover { text-decoration: underline; }
+
+  .source-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .checklist-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 0.6rem;
+  }
+
+  .checklist-item.checked .check-box {
+    background: var(--accent4);
+    border-color: var(--accent4);
+    color: #000;
+  }
+
+  .checklist-item.checked .check-label {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .check-label {
+    font-size: 0.8rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* ALERT BOX */
+  .alert {
+    background: rgba(255,107,74,0.08);
+    border: 1px solid rgba(255,107,74,0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .alert-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 0.5rem;
+  }
+
+  .alert p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .info {
+    background: rgba(74,158,255,0.08);
+    border: 1px solid rgba(74,158,255,0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .info-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .info p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    margin-top: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent4);
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+
+  /* GLOSSARY */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .gloss-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  .gloss-term {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .gloss-def {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .gloss-ref {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    background: rgba(74,158,255,0.08);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+  }
+
+  /* SANZIONI TABLE */
+  .sanzione-row td:nth-child(2) { color: var(--accent3); font-weight: 500; }
+
+  /* CAREER SECTION */
+  .career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .career-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+
+  .career-level-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .career-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .career-time {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .career-roles {
+    list-style: none;
+  }
+
+  .career-roles li {
+    font-size: 0.78rem;
+    color: var(--text);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .career-roles li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* BACK BTN */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .back-btn:hover { color: var(--text); border-color: var(--text); }
+
+  /* FILTER BTN */
+  .filter-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* SCROLL TO TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 36px;
+    height: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: all 0.2s;
+    z-index: 50;
+  }
+
+  .scroll-top:hover { color: var(--text); border-color: var(--text); }
+
+  /* SEARCH */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    flex: 1;
+  }
+
+  .search-bar input::placeholder { color: var(--muted); }
+  .search-icon { color: var(--muted); font-size: 0.85rem; }
+
+  /* tag */
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    margin-right: 0.3rem;
+  }
+
+  .tag-green { background: rgba(94,255,160,0.12); color: var(--accent4); }
+  .tag-yellow { background: rgba(232,200,74,0.12); color: var(--accent); }
+  .tag-red { background: rgba(255,107,74,0.12); color: var(--accent3); }
+  .tag-blue { background: rgba(74,158,255,0.12); color: var(--accent2); }
+
+  /* Notes textarea */
+  .note-area {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.8rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    margin-top: 0.5rem;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+
+  .note-area:focus { border-color: var(--accent); }
+
+  .save-note-btn {
+    margin-top: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    background: rgba(232,200,74,0.12);
+    border: 1px solid rgba(232,200,74,0.3);
+    border-radius: 4px;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .save-note-btn:hover { background: rgba(232,200,74,0.2); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">IVA<span>Internazionale</span></div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Progresso Studio</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="showSection('overview')">Panoramica</button>
+  <button class="tab" onclick="showSection('l1')">📘 Livello 1</button>
+  <button class="tab" onclick="showSection('l2')">🔵 Livello 2</button>
+  <button class="tab" onclick="showSection('l3')">🟡 Livello 3</button>
+  <button class="tab" onclick="showSection('l4')">🔴 Livello 4</button>
+  <button class="tab" onclick="showSection('l5')">🟣 Livello 5</button>
+  <button class="tab" onclick="showSection('fonti')">Fonti Ufficiali</button>
+  <button class="tab" onclick="showSection('glossario')">Glossario</button>
+  <button class="tab" onclick="showSection('carriera')">Carriera</button>
+</nav>
+
+<main>
+
+<!-- ===== OVERVIEW ===== -->
+<div id="overview" class="section active">
+  <div class="overview-hero">
+    <h1>Piano di Studio Completo<br>Esperto IVA Internazionale</h1>
+    <p>Intra-UE · Extra-UE · Casi Speciali · Normativa · Controlli fiscali · Carriera<br>
+    14 settimane · 10+ ore/settimana · Da basi a riferimento professionale</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Livelli</div></div>
+      <div class="stat"><div class="stat-num">14</div><div class="stat-label">Settimane</div></div>
+      <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Fonti Ufficiali</div></div>
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">Casi Speciali</div></div>
+      <div class="stat"><div class="stat-num" id="done-count">0</div><div class="stat-label">Step Completati</div></div>
+    </div>
+  </div>
+
+  <div class="alert">
+    <div class="alert-title">⚠️ Cosa mancava dalla tua lista originale</div>
+    <p>Art. 7-ter/quater/quinquies/sexies/septies DPR 633/72 (territorialità servizi) · Art. 17 co.3 (rappresentante fiscale) · Art. 50-bis DL 331/93 (depositi IVA) · Reg. 282/2011 + art. 45-bis (prove trasporto) · D.Lgs. 471/1997 (sanzioni) · San Marino, Vaticano, Canarie, Irlanda del Nord, Principato di Monaco · Plafond IVA e dichiarazione d'intento · Reverse charge su servizi intracomunitari · Pacchetto ViDA (riforma digitale IVA 2025–2030) · Giurisprudenza CGUE (Teleos, Euro Tyre, EMAG)</p>
+  </div>
+
+  <div class="levels-grid">
+    <div class="level-card" data-level="1" onclick="showSection('l1')" style="cursor:pointer">
+      <div class="level-badge">Livello 1</div>
+      <h3>Fondamenta</h3>
+      <p>Sistema IVA europeo, gerarchia delle fonti, mappa dei territori. La logica prima delle regole.</p>
+      <span class="weeks-tag">Settimane 1–2</span>
+    </div>
+    <div class="level-card" data-level="2" onclick="showSection('l2')" style="cursor:pointer">
+      <div class="level-badge">Livello 2</div>
+      <h3>Operazioni Intra-UE</h3>
+      <p>Art. 41 DL 331/93, Quick Fixes, VIES, Intrastat, call-off stock, triangolazioni.</p>
+      <span class="weeks-tag">Settimane 3–5</span>
+    </div>
+    <div class="level-card" data-level="3" onclick="showSection('l3')" style="cursor:pointer">
+      <div class="level-badge">Livello 3</div>
+      <h3>Export Extra-UE</h3>
+      <p>Art. 8 DPR 633/72, MRN, Codice Doganale UE, Incoterms 2020, Svizzera, Norvegia, plafond.</p>
+      <span class="weeks-tag">Settimane 6–7</span>
+    </div>
+    <div class="level-card" data-level="4" onclick="showSection('l4')" style="cursor:pointer">
+      <div class="level-badge">Livello 4</div>
+      <h3>Casi Complessi & Sanzioni</h3>
+      <p>Triangolazioni avanzate, depositi IVA, reverse charge servizi, sanzioni, logica AE.</p>
+      <span class="weeks-tag">Settimane 8–10</span>
+    </div>
+    <div class="level-card" data-level="5" onclick="showSection('l5')" style="cursor:pointer">
+      <div class="level-badge">Livello 5</div>
+      <h3>Padronanza & Carriera</h3>
+      <p>Workflow operativo, ViDA, aggiornamento continuo, certificazioni professionali.</p>
+      <span class="weeks-tag">Settimane 11–14</span>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-header">Timeline settimanale</div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 1–2</div>
+      <div class="timeline-level" style="color:var(--l1)">Livello 1 — Fondamenta</div>
+      <div class="timeline-focus">Sistema IVA UE, mappa territori, gerarchia fonti</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w1')">Completa</button>
+    </div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 3–4</div>
+      <div class="timeline-level" style="color:var(--l2)">Livello 2 — Intra-UE (I)</div>
+      <div class="timeline-focus">Art. 41 DL 331/93, acquisti intracomunitari, VIES</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w2')">Completa</button>
+    </div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 5</div>
+      <div class="timeline-level" style="color:var(--l2)">Livello 2 — Intra-UE (II)</div>
+      <div class="timeline-focus">Quick Fixes, call-off stock, triangolazioni, Intrastat</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w3')">Completa</button>
+    </div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 6–7</div>
+      <div class="timeline-level" style="color:var(--l3)">Livello 3 — Export Extra-UE</div>
+      <div class="timeline-focus">Art. 8, MRN, CDU, Incoterms 2020, casi speciali</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w4')">Completa</button>
+    </div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 8–9</div>
+      <div class="timeline-level" style="color:var(--l4)">Livello 4 — Casi Complessi (I)</div>
+      <div class="timeline-focus">Triangolazioni avanzate, depositi IVA, reverse charge</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w5')">Completa</button>
+    </div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 10</div>
+      <div class="timeline-level" style="color:var(--l4)">Livello 4 — Sanzioni</div>
+      <div class="timeline-focus">D.Lgs. 471/97, logica AE, giurisprudenza CGUE</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w6')">Completa</button>
+    </div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 11–12</div>
+      <div class="timeline-level" style="color:var(--l5)">Livello 5 — Padronanza</div>
+      <div class="timeline-focus">Workflow operativo, ViDA, aggiornamento continuo</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w7')">Completa</button>
+    </div>
+    <div class="timeline-row">
+      <div class="week-num">Sett. 13–14</div>
+      <div class="timeline-level" style="color:var(--l5)">Livello 5 — Revisione</div>
+      <div class="timeline-focus">Casi pratici, simulazioni, checklist operative</div>
+      <button class="complete-btn" onclick="toggleWeek(this,'w8')">Completa</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIVELLO 1 ===== -->
+<div id="l1" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <div class="level-hero">
+    <div>
+      <div class="level-badge" style="background:rgba(74,158,255,0.12);color:var(--l1);display:inline-flex;align-items:center;gap:0.4rem;font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:4px;margin-bottom:0.8rem;">Livello 1</div>
+      <h2>Fondamenta del Sistema IVA</h2>
+      <p>Settimane 1–2 · Prima capisci la logica, poi le regole</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="info">
+        <div class="info-title">💡 Principio chiave da interiorizzare</div>
+        <p>L'IVA si applica nel paese di <strong>destinazione</strong>, non di origine. Questa è la logica che spiega tutto il sistema delle operazioni internazionali: la non imponibilità intracomunitaria e l'export esistono perché il tributo verrà applicato dove il bene viene consumato.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🏗️</span>
+          <span class="topic-title">1.1 Gerarchia delle Fonti Normative</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <div class="code-block">Direttiva 2006/112/CE
+  → Fonte europea primaria · 476 articoli
+  → Aggiornamento consolidato: 01/01/2025
+
+Regolamento UE 282/2011 (con art. 45-bis)
+  → Applicazione DIRETTA (no recepimento)
+  → Modificato da Reg. 2018/1912 (Quick Fixes)
+
+DL 331/1993
+  → Recepimento italiano operazioni intracomunitarie
+  → Art. 38–42 acquisti · Art. 41 cessioni
+  → Art. 50-bis depositi IVA
+
+DPR 633/1972
+  → IVA italiana generale
+  → Art. 8 export · Art. 7-ter/quater/quinquies/
+    sexies/septies (territorialità servizi)
+  → Art. 17 co.3 rappresentante fiscale
+
+D.Lgs. 471/1997
+  → Sanzioni tributarie</div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🌍</span>
+          <span class="topic-title">1.2 Mappa Completa dei Territori</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <table class="mini-table">
+            <thead><tr><th>Territorio</th><th>Status IVA</th><th>Conseguenza pratica</th></tr></thead>
+            <tbody>
+              <tr><td>27 Stati UE</td><td><span class="tag tag-green">Territorio IVA UE</span></td><td>Operazioni intracomunitarie</td></tr>
+              <tr><td>Isole Canarie, Ceuta, Melilla</td><td><span class="tag tag-red">Fuori IVA UE</span></td><td>Trattate come export · MRN obbligatorio</td></tr>
+              <tr><td>Monte Athos (Grecia)</td><td><span class="tag tag-red">Fuori IVA UE</span></td><td>Export · MRN obbligatorio</td></tr>
+              <tr><td>Principato di Monaco</td><td><span class="tag tag-blue">Dentro IVA UE</span></td><td>Trattato come Francia</td></tr>
+              <tr><td>Isola di Man</td><td><span class="tag tag-blue">Dentro IVA UE</span></td><td>Come UK (pre-Brexit) — ora extra-UE</td></tr>
+              <tr><td>San Marino</td><td><span class="tag tag-yellow">Regime speciale</span></td><td>Né intra né export standard</td></tr>
+              <tr><td>Città del Vaticano</td><td><span class="tag tag-yellow">Regime speciale</span></td><td>Né intra né export standard</td></tr>
+              <tr><td>Svizzera</td><td><span class="tag tag-red">Extra-UE</span></td><td>Export · MRN · Accordo libero scambio</td></tr>
+              <tr><td>Norvegia</td><td><span class="tag tag-red">Extra-UE (SEE)</span></td><td>Export · MRN · Accordo SEE</td></tr>
+              <tr><td>UK post-Brexit</td><td><span class="tag tag-red">Extra-UE</span></td><td>Export per beni · Regole miste servizi</td></tr>
+              <tr><td>Irlanda del Nord</td><td><span class="tag tag-yellow">Regime ibrido (XI)</span></td><td>Beni: regole UE · Servizi: extra-UE</td></tr>
+              <tr><td>Azzorre, Madeira</td><td><span class="tag tag-green">Territorio IVA UE</span></td><td>Intracomunitario · Aliquote diverse</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">📐</span>
+          <span class="topic-title">1.3 Concetti Base da Padroneggiare</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Non imponibilità vs Esenzione:</strong> la non imponibilità mantiene il diritto alla detrazione IVA a monte; l'esenzione no. Le cessioni intra-UE e l'export sono non imponibili, non esenti.</li>
+            <li><strong>Soggetto passivo (B2B):</strong> impresa o professionista con partita IVA che agisce nell'esercizio dell'attività. Solo tra soggetti passivi si applicano le regole intracomunitarie.</li>
+            <li><strong>Privato consumatore (B2C):</strong> se il cliente è un privato, si applicano regole completamente diverse (IVA del paese del venditore, OSS per vendite a distanza).</li>
+            <li><strong>Cessione intracomunitaria (attiva):</strong> vendo a un cliente UE → non imponibile in Italia → acquisto intracomunitario nel paese del cliente (lui applica IVA locale).</li>
+            <li><strong>Acquisto intracomunitario (passivo):</strong> acquisto da fornitore UE → meccanismo del reverse charge → autofattura o integrazione.</li>
+            <li><strong>Reverse charge:</strong> l'acquirente diventa debitore dell'IVA invece del fornitore. Usato negli acquisti intracomunitari e nei servizi B2B transfrontalieri.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">✅</span>
+          <span class="topic-title">1.4 Domande di Autoverifica</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <div class="panel-box" style="margin-top:0.8rem;">
+            <div class="panel-title">Rispondi senza guardare gli appunti</div>
+            <div style="padding:0.8rem">
+              <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="check-box">✓</div>
+                <div class="check-label">Perché una cessione intracomunitaria è "non imponibile" e non "esente"?</div>
+              </div>
+              <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="check-box">✓</div>
+                <div class="check-label">Cosa succede IVA se vendo ad un'azienda alle Isole Canarie?</div>
+              </div>
+              <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="check-box">✓</div>
+                <div class="check-label">Cosa succede IVA se vendo ad un'azienda nel Principato di Monaco?</div>
+              </div>
+              <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="check-box">✓</div>
+                <div class="check-label">Qual è la differenza tra Reg. 282/2011 e Direttiva 112?</div>
+              </div>
+              <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="check-box">✓</div>
+                <div class="check-label">Cos'è l'Irlanda del Nord nel sistema IVA post-Brexit?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-panel">
+      <div class="panel-box">
+        <div class="panel-title">📚 Fonti Ufficiali — Livello 1</div>
+        <div class="source-item">
+          <div class="source-name">Direttiva 2006/112/CE consolidata</div>
+          <a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:02006L0112-20250101" target="_blank">eur-lex.europa.eu → CELEX:02006L0112</a>
+          <div class="source-desc">Testo consolidato al 01/01/2025. La fonte primaria di tutto.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Reg. UE 282/2011</div>
+          <a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R0282" target="_blank">eur-lex.europa.eu → CELEX:32011R0282</a>
+          <div class="source-desc">Regolamento di esecuzione. Include art. 45-bis (prove trasporto).</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Dipartimento Finanze — IVA</div>
+          <a class="source-url" href="https://www.finanze.gov.it/it/Fiscalita-dellUnione-europea-e-internazionale/unione-europea/imposizione-indiretta/iva-00001/" target="_blank">finanze.gov.it → IVA internazionale</a>
+          <div class="source-desc">Raccolta di tutta la normativa italiana e UE con link ufficiali.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Your Europe — Commissione UE</div>
+          <a class="source-url" href="https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_it.htm" target="_blank">europa.eu/youreurope/business/taxation/vat</a>
+          <div class="source-desc">Guida pratica per operatori. Tabella aliquote e regole per paese.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">EUR-Lex — Sintesi Direttiva IVA</div>
+          <a class="source-url" href="https://eur-lex.europa.eu/IT/legal-content/summary/the-european-union-s-common-system-of-value-added-tax-vat.html" target="_blank">eur-lex.europa.eu → Sintesi IVA UE</a>
+          <div class="source-desc">Sintesi ufficiale del sistema IVA UE in italiano. Ottimo punto di partenza.</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">📝 Note personali</div>
+        <div style="padding:0.8rem">
+          <textarea class="note-area" id="note-l1" placeholder="Scrivi qui i tuoi appunti, dubbi, osservazioni..." onblur="saveNote('l1')"></textarea>
+          <button class="save-note-btn" onclick="saveNote('l1')">Salva nota</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIVELLO 2 ===== -->
+<div id="l2" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <div class="level-hero">
+    <div>
+      <div class="level-badge" style="background:rgba(94,255,160,0.12);color:var(--l2);display:inline-flex;align-items:center;gap:0.4rem;font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:4px;margin-bottom:0.8rem;">Livello 2</div>
+      <h2>Operazioni Intracomunitarie</h2>
+      <p>Settimane 3–5 · DL 331/1993 · Quick Fixes · VIES · Intrastat · Triangolazioni</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">📋</span>
+          <span class="topic-title">2.1 Art. 41 DL 331/1993 — Cessioni Intra-UE</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Requisito 1 — Onerosità:</strong> deve esistere un corrispettivo. Le cessioni a titolo gratuito NON sono cessioni intracomunitarie.</li>
+            <li><strong>Requisito 2 — Soggetto passivo acquirente:</strong> il cliente deve essere un soggetto passivo IVA iscritto al VIES in un altro Stato UE.</li>
+            <li><strong>Requisito 3 — Trasferimento fisico:</strong> la merce deve fisicamente uscire dall'Italia e arrivare in un altro Stato UE. Il semplice accordo non basta.</li>
+            <li><strong>Requisito 4 — Prova del trasporto:</strong> documentata secondo Reg. 2018/1912 (art. 45-bis Reg. 282/2011).</li>
+            <li><strong>Art. 41 comma 2:</strong> operazioni assimilate (beni ceduti a soggetti non passivi con soglie, mezzi di trasporto nuovi, prodotti soggetti ad accisa).</li>
+            <li><strong>Art. 41-ter (Quick Fix):</strong> operazioni a catena — attribuisce il trasporto a una sola cessione nella catena.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">⚡</span>
+          <span class="topic-title">2.2 Quick Fixes 2020 — I 4 Pilastri</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>A) Prove di trasporto (art. 45-bis Reg. 282/2011):</strong> sistema a 2 prove indipendenti. Se trasporto a cura del venditore → 2 prove tra: CMR firmato, bill of lading, airway bill, fattura spedizioniere. Se trasporto a cura dell'acquirente → stesse prove + dichiarazione scritta acquirente.</li>
+            <li><strong>B) VIES — condizione sostanziale (non più solo formale):</strong> dal 2020, se il cliente non è iscritto al VIES la non imponibilità non si applica (salvo buona fede documentata con altri mezzi). Vedi Circ. AE 12/E/2020.</li>
+            <li><strong>C) Call-off stock (art. 41-bis DL 331/93):</strong> merce stoccata presso il cliente in attesa di chiamata. Requisiti: accordo scritto, durata max 12 mesi, registri specifici obbligatori, Intrastat con codice apposito.</li>
+            <li><strong>D) Triangolazioni semplificate (art. 40 co.2 DL 331/93):</strong> solo B (il soggetto intermedio) può usare la semplificazione. B fattura a C con reverse charge indicando "operazione triangolare". Condizione: B non identificato nel paese di C, merce da A direttamente a C.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🔍</span>
+          <span class="topic-title">2.3 VIES — Verifica e Documentazione</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Portale VIES:</strong> ec.europa.eu/taxation_customs/vies/</li>
+            <li><strong>Cosa conservare:</strong> screenshot con data, ora e numero di protocollo della risposta</li>
+            <li><strong>Quando verificare:</strong> prima di emettere ogni fattura intracomunitaria, non solo al primo ordine</li>
+            <li><strong>Se VIES non disponibile:</strong> tentare più volte + documentare il tentativo + usare altri mezzi (visura camerale estera, dichiarazione del cliente)</li>
+            <li><strong>Iscrizione italiana:</strong> obbligatoria per effettuare operazioni intracomunitarie, si richiede telematicamente ad AE o in dichiarazione di inizio attività</li>
+            <li><strong>Rischio "VIES a rischio":</strong> il sistema EUROFISC segnala P.IVA che mostrano pattern fraudolenti → verifica prima ogni nuovo cliente</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">📦</span>
+          <span class="topic-title">2.4 Acquisti Intracomunitari (Art. 38–42 DL 331/93)</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Meccanismo:</strong> il fornitore UE emette fattura senza IVA → l'italiano integra la fattura o emette autofattura → doppia registrazione: registro vendite (IVA a debito) + registro acquisti (IVA a credito)</li>
+            <li><strong>Art. 42 co.1:</strong> acquisti non imponibili intracomunitari (beni riacquistati, lavorazioni, ecc.)</li>
+            <li><strong>Art. 38 co.5:</strong> soglie per soggetti non iscritti VIES e persone non passive — importante per B2C</li>
+            <li><strong>Momento di effettuazione:</strong> il 15 del mese successivo a quello di consegna, salvo fattura ricevuta prima</li>
+            <li><strong>Dichiarazione IVA:</strong> gli acquisti intracomunitari vanno nel quadro VF e VJ9 della dichiarazione annuale</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">📊</span>
+          <span class="topic-title">2.5 INTRASTAT — Compilazione Completa</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Base normativa:</strong> Reg. UE 2019/2152 + D.Lgs. 346/1987 + circolari Agenzia Dogane</li>
+            <li><strong>Dal 2022:</strong> solo flussi di beni obbligatori; servizi ridotti (solo chi supera soglie)</li>
+            <li><strong>Periodicità cessioni:</strong> mensile se ≥ 50.000€/trimestre, altrimenti trimestrale</li>
+            <li><strong>Periodicità acquisti:</strong> mensile se ≥ 350.000€/anno, altrimenti semestrale</li>
+            <li><strong>Codici operazione principali:</strong> 11 = cessione/acquisto definitivo · 12 = lavorazione · 21 = restituzione beni · 31 = operazione triangolare · 99 = altre operazioni</li>
+            <li><strong>Coerenza fatture ↔ Intrastat:</strong> questo è il PRIMO controllo che fa l'AE. Se non coincidono, scatta la segnalazione automatica.</li>
+            <li><strong>Call-off stock:</strong> codice specifico "41" per introduzione, "42" per prelievo</li>
+            <li><strong>Dove presentare:</strong> portale Agenzia delle Dogane (ADM) tramite Entratel</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🔺</span>
+          <span class="topic-title">2.6 Casi Speciali Intra-UE</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>San Marino:</strong> accordo bilaterale Italia-RSM. Le cessioni sono equiparate alle esportazioni ma con procedura speciale (bolletta doganale virtuale). Non si compila Intrastat. Riferimento: Decreto MEF 21/06/2021 e D.L. 578/1993.</li>
+            <li><strong>Città del Vaticano:</strong> stesso principio di San Marino. Accordo bilaterale specifico. Documenti: DDT specifico + fattura con dicitura "cessione a Stato estero".</li>
+            <li><strong>Irlanda del Nord (prefisso XI):</strong> per beni si applicano regole intracomunitarie (come UE). Per servizi: regole extra-UE (come UK). Verificare sempre che la P.IVA inizi con "XI".</li>
+            <li><strong>Monaco:</strong> trattato come Francia. Partita IVA francese. Operazione intracomunitaria standard.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-panel">
+      <div class="panel-box">
+        <div class="panel-title">📚 Fonti Ufficiali — Livello 2</div>
+        <div class="source-item">
+          <div class="source-name">DL 331/1993 — testo vigente</div>
+          <a class="source-url" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1993-08-30;331" target="_blank">normattiva.it → DL 331/1993</a>
+          <div class="source-desc">Testo coordinato con tutte le modifiche. Art. 38–58.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Reg. UE 2018/1912 (Quick Fixes)</div>
+          <a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32018R1912" target="_blank">eur-lex.europa.eu → CELEX:32018R1912</a>
+          <div class="source-desc">Introduce art. 45-bis nel Reg. 282/2011. Prove di trasporto ufficiali.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Circolare AE 12/E del 7/4/2020</div>
+          <a class="source-url" href="https://www.agenziaentrate.gov.it/portale/web/guest/schede/iva/operazioni-intracomunitarie" target="_blank">agenziaentrate.gov.it → Operazioni intracomunitarie</a>
+          <div class="source-desc">Chiarimenti ufficiali sui Quick Fixes. Da leggere integralmente.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">VIES — Verifica P.IVA UE</div>
+          <a class="source-url" href="https://ec.europa.eu/taxation_customs/vies/" target="_blank">ec.europa.eu/taxation_customs/vies</a>
+          <div class="source-desc">Portale ufficiale UE per verifica VIES. Conservare ogni screenshot.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Agenzia Dogane — INTRASTAT</div>
+          <a class="source-url" href="https://www.adm.gov.it/portale/dogane/operatore/intrastat" target="_blank">adm.gov.it → Dogane → Intrastat</a>
+          <div class="source-desc">Istruzioni, moduli, software di compilazione, periodicità.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Note esplicative Commissione UE</div>
+          <a class="source-url" href="https://ec.europa.eu/taxation_customs/system/files/2020-01/explanatory_notes_2020_quick_fixes_en.pdf" target="_blank">ec.europa.eu → Explanatory Notes Quick Fixes</a>
+          <div class="source-desc">Documento tecnico dettagliato sui Quick Fixes (in inglese). Fondamentale per capire i casi limite.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Camera di Commercio Torino</div>
+          <a class="source-url" href="https://www.to.camcom.it/142-cessioni-intracomunitarie" target="_blank">to.camcom.it → Cessioni intracomunitarie</a>
+          <div class="source-desc">Schede pratiche operative. Ottimo per casi concreti.</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">📝 Note personali</div>
+        <div style="padding:0.8rem">
+          <textarea class="note-area" id="note-l2" placeholder="Scrivi qui i tuoi appunti..." onblur="saveNote('l2')"></textarea>
+          <button class="save-note-btn" onclick="saveNote('l2')">Salva nota</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIVELLO 3 ===== -->
+<div id="l3" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <div class="level-hero">
+    <div>
+      <div class="level-badge" style="background:rgba(232,200,74,0.12);color:var(--l3);display:inline-flex;align-items:center;gap:0.4rem;font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:4px;margin-bottom:0.8rem;">Livello 3</div>
+      <h2>Export Extra-UE</h2>
+      <p>Settimane 6–7 · Art. 8 DPR 633/72 · MRN · Codice Doganale UE · Incoterms 2020</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">📑</span>
+          <span class="topic-title">3.1 Art. 8 DPR 633/1972 — Le Tre Lettere</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <table class="mini-table">
+            <thead><tr><th>Lettera</th><th>Tipo</th><th>Condizione</th><th>Prova</th></tr></thead>
+            <tbody>
+              <tr><td>a)</td><td>Export diretto</td><td>Venditore cura il trasporto</td><td>MRN con uscita confermata</td></tr>
+              <tr><td>b)</td><td>Export indiretto</td><td>Acquirente estero cura il trasporto</td><td>Dichiarazione acquirente + MRN entro 90 giorni</td></tr>
+              <tr><td>c)</td><td>Esportatori abituali</td><td>Plafond + dichiarazione d'intento valida</td><td>Dichiarazione d'intento + conservazione plafond</td></tr>
+            </tbody>
+          </table>
+          <div class="info" style="margin-top:0.8rem">
+            <div class="info-title">⚠️ Aggiornamento D.Lgs. 87/2024 (dal 1° settembre 2024)</div>
+            <p>Estesa alle cessioni intracomunitarie con trasporto a carico del cliente non residente la regola dei 90 giorni già prevista per l'art. 8 lett. b). Se la merce non esce entro 90 giorni: sanzione del 50% del tributo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🔑</span>
+          <span class="topic-title">3.2 MRN — Movement Reference Number</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Cos'è:</strong> numero univoco generato dalla dichiarazione doganale di export (DAE) nel sistema AIDA dell'Agenzia Dogane. Formato: 2 cifre anno + 2 lettere paese + 14 alfanumerici.</li>
+            <li><strong>Come si genera:</strong> tramite la dichiarazione doganale di export presentata dallo spedizioniere doganale / esportatore autorizzato nel sistema AIDA.</li>
+            <li><strong>Come verificare l'uscita:</strong> portale ADM → sezione "Verifica MRN" → inserire MRN → attendi dicitura "Uscita confermata" (o "Exit confirmed")</li>
+            <li><strong>Cosa conservare:</strong> stampa dell'esito di svincolo con dicitura "uscita confermata" + data. Questo è la PROVA PRINCIPALE per art. 8 lett. a).</li>
+            <li><strong>Se MRN non arriva:</strong> procedura di prova alternativa prevista dall'art. 334 Reg. delegato UE 2015/2446 → comunicazione all'Ufficio doganale entro 30 giorni.</li>
+            <li><strong>Svizzera e Norvegia:</strong> MRN obbligatorio esattamente come ogni altro export extra-UE. Nessuna eccezione.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🚢</span>
+          <span class="topic-title">3.3 Incoterms 2020 — Chi è l'Esportatore Doganale</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <table class="mini-table">
+            <thead><tr><th>Incoterms</th><th>Chi trasporta</th><th>Esportatore doganale</th><th>Attenzione</th></tr></thead>
+            <tbody>
+              <tr><td>EXW</td><td>Acquirente</td><td>Acquirente (problema se estero!)</td><td>Se acquirente extra-UE non ha rappresentante fiscale in Italia → non può firmare DAE</td></tr>
+              <tr><td>FCA</td><td>Acquirente (dal punto ritiro)</td><td>Venditore (raccomandato)</td><td>FCA ICC 2020 consente al venditore di essere dichiarante anche se non trasporta</td></tr>
+              <tr><td>CPT / CIP</td><td>Venditore</td><td>Venditore</td><td>Standard sicuro</td></tr>
+              <tr><td>CFR / CIF</td><td>Venditore</td><td>Venditore</td><td>Solo trasporto via mare</td></tr>
+              <tr><td>DAP / DPU</td><td>Venditore</td><td>Venditore</td><td>Rischio e costi fino a destinazione</td></tr>
+              <tr><td>DDP</td><td>Venditore</td><td>Venditore</td><td>Venditore sdogana anche all'arrivo → complesso extra-UE</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🇨🇭</span>
+          <span class="topic-title">3.4 Svizzera — Il Caso Più Frequente</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Status:</strong> Extra-UE → export → MRN obbligatorio. Nessuna unione doganale con UE.</li>
+            <li><strong>Accordo libero scambio UE-Svizzera:</strong> riduzione/eliminazione dazi su molte merci → certificato EUR.1 o dichiarazione d'origine in fattura (per merci con origine UE)</li>
+            <li><strong>IVA svizzera (MWST/TVA/IVA):</strong> 8,1% aliquota ordinaria (dal 2024) · 3,8% alloggio · 2,6% beni prima necessità</li>
+            <li><strong>Nessun Intrastat:</strong> la Svizzera non è UE → nessun modello INTRASTAT</li>
+            <li><strong>Verifica P.IVA svizzera:</strong> portale IDI della Confederazione → uid.admin.ch (non VIES)</li>
+            <li><strong>Accordi rimborso IVA:</strong> reciprocità con Italia → operatori svizzeri possono richiedere rimborso IVA italiana senza rappresentante fiscale</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🇳🇴</span>
+          <span class="topic-title">3.5 Norvegia e Altri Paesi SEE</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Norvegia:</strong> SEE ma non UE → export · MRN obbligatorio · Nessun Intrastat · IVA norvegese (MVA): 25% · Accordo SEE: libera circolazione merci con condizioni specifiche · Certificato EUR.1 applicabile</li>
+            <li><strong>Islanda:</strong> stessa logica della Norvegia · SEE · Export · MRN</li>
+            <li><strong>Liechtenstein:</strong> unione doganale con Svizzera → trattato come Svizzera ai fini doganali</li>
+            <li><strong>Andorra:</strong> accordo doganale con UE limitato · Export per beni industriali · Regole speciali per prodotti agricoli</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">💰</span>
+          <span class="topic-title">3.6 Plafond IVA e Dichiarazione d'Intento</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Esportatore abituale:</strong> chi nell'anno precedente (o nei 12 mesi precedenti) ha effettuato cessioni non imponibili (export + intracomunitarie) per almeno il <strong>10%</strong> del volume d'affari</li>
+            <li><strong>Plafond:</strong> ammontare di operazioni non imponibili che ti consente di acquistare/importare senza IVA fino a quel limite</li>
+            <li><strong>Dichiarazione d'intento:</strong> il cliente esportatore abituale invia al fornitore (e telematicamente all'AE) la dichiarazione per comprare senza IVA. Il fornitore deve verificarla sul portale AE prima di emettere fattura senza IVA.</li>
+            <li><strong>Sanzione se superato:</strong> 100% dell'IVA non applicata. Rischio altissimo → monitorare costantemente il plafond disponibile.</li>
+            <li><strong>Rif. normativo:</strong> Art. 1 DL 746/1983 · Circ. AE 11/E/2020</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-panel">
+      <div class="panel-box">
+        <div class="panel-title">📚 Fonti Ufficiali — Livello 3</div>
+        <div class="source-item">
+          <div class="source-name">DPR 633/1972 — testo vigente</div>
+          <a class="source-url" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633" target="_blank">normattiva.it → DPR 633/1972</a>
+          <div class="source-desc">Art. 8 (export), art. 7-ter/quater (territorialità servizi), art. 17 co.3 (rappresentante fiscale).</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Codice Doganale UE — Reg. 952/2013</div>
+          <a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32013R0952" target="_blank">eur-lex.europa.eu → CELEX:32013R0952</a>
+          <div class="source-desc">Il CDU. Struttura della dichiarazione doganale, procedure semplificate, dichiarante.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Reg. Delegato UE 2015/2446 (DA)</div>
+          <a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32015R2446" target="_blank">eur-lex.europa.eu → CELEX:32015R2446</a>
+          <div class="source-desc">Disposizioni applicative CDU. Art. 334 → prova alternativa se MRN non ricevuto.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Agenzia Dogane — Export</div>
+          <a class="source-url" href="https://www.adm.gov.it/portale/dogane/operatore/esportazioni" target="_blank">adm.gov.it → Dogane → Esportazioni</a>
+          <div class="source-desc">Guida ufficiale all'export. Verifica MRN, AIDA, procedure.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Verifica P.IVA Svizzera</div>
+          <a class="source-url" href="https://www.uid.admin.ch/search.aspx" target="_blank">uid.admin.ch → Registro IDI</a>
+          <div class="source-desc">Portale ufficiale svizzero per verifica numero IDI. Alternativa al VIES.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Incoterms 2020 — ICC</div>
+          <a class="source-url" href="https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/" target="_blank">iccwbo.org → Incoterms 2020</a>
+          <div class="source-desc">Testo ufficiale ICC. Per approfondimento: guida pratica con esempi per ogni clausola.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Circolare AE 11/E/2020 — Plafond</div>
+          <a class="source-url" href="https://www.agenziaentrate.gov.it/portale/web/guest/schede/iva/esportatori-abituali-dichiarazione-d-intento" target="_blank">agenziaentrate.gov.it → Esportatori abituali</a>
+          <div class="source-desc">Chiarimenti su plafond, dichiarazione d'intento, procedura telematica.</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">📝 Note personali</div>
+        <div style="padding:0.8rem">
+          <textarea class="note-area" id="note-l3" placeholder="Scrivi qui i tuoi appunti..." onblur="saveNote('l3')"></textarea>
+          <button class="save-note-btn" onclick="saveNote('l3')">Salva nota</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIVELLO 4 ===== -->
+<div id="l4" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <div class="level-hero">
+    <div>
+      <div class="level-badge" style="background:rgba(255,107,74,0.12);color:var(--l4);display:inline-flex;align-items:center;gap:0.4rem;font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:4px;margin-bottom:0.8rem;">Livello 4</div>
+      <h2>Casi Complessi & Sanzioni</h2>
+      <p>Settimane 8–10 · Triangolazioni avanzate · Depositi IVA · Sanzioni · Logica AE · CGUE</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🔺</span>
+          <span class="topic-title">4.1 Triangolazioni — Schema Completo</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <div class="code-block">TRIANGOLARE COMUNITARIA SEMPLIFICATA (tutti e 3 in paesi UE diversi)
+A (IT) → B (DE) → C (FR)
+  - A fattura a B: non imponibile art. 41 DL 331
+  - B fattura a C: reverse charge con dicitura "operazione triangolare"
+  - Merce: A direttamente a C (il trasporto "scavalca" B)
+  - B non deve essere identificato in Francia
+  - B compila Intrastat acquisti (verso A) e cessioni (verso C, codice triangolare)
+
+TRIANGOLARE CON EXTRA-UE (art. 58 DL 331/93)
+  - Se uno dei 3 soggetti è extra-UE → non si applica la semplificazione
+  - Si usano le regole dell'art. 58 DL 331/93
+  - Attenzione alla posizione del soggetto extra-UE nella catena
+
+OPERAZIONE A CATENA / CHAIN TRANSACTION (art. 41-ter DL 331/93)
+  - Più di 3 soggetti nella stessa catena
+  - Il trasporto può essere attribuito a UNA SOLA cessione
+  - Regola presuntiva Quick Fix: trasporto → cessione dell'operatore intermedio
+  - Operatore intermedio può scegliere diversamente comunicandolo al cedente</div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🏛️</span>
+          <span class="topic-title">4.2 Depositi IVA — Art. 50-bis DL 331/1993</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Cos'è:</strong> magazzino autorizzato dove le merci entrano in sospensione IVA. Strumento logistico-fiscale importante nelle catene di fornitura internazionale.</li>
+            <li><strong>Introduzione merce:</strong> acquisto intracomunitario → merce entra nel deposito → IVA sospesa (non pagata subito)</li>
+            <li><strong>Operazioni nel deposito:</strong> cessioni, lavorazioni, manipolazioni → non imponibili</li>
+            <li><strong>Estrazione:</strong> dipende da chi estrae e per quale operazione successiva. Se cede a italiano: IVA dovuta. Se cede a estero: export o intra-UE.</li>
+            <li><strong>Utilizzo tipico in logistica:</strong> aziende con alto flusso import/export usano i depositi per spostare la tassazione al momento della vendita effettiva → ottimizzazione cash flow</li>
+            <li><strong>Adempimenti:</strong> registro di carico/scarico del deposito · comunicazioni periodiche</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🔄</span>
+          <span class="topic-title">4.3 Reverse Charge su Servizi (Art. 7-ter DPR 633/72)</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Regola generale B2B:</strong> il servizio si considera reso dove è stabilito il committente. Un italiano che riceve un servizio da un fornitore UE → il servizio è tassabile in Italia.</li>
+            <li><strong>Meccanismo:</strong> fornitore UE emette fattura senza IVA → italiano integra la fattura o emette autofattura → doppia registrazione (registro vendite IVA a debito + registro acquisti IVA a credito)</li>
+            <li><strong>Art. 7-quater:</strong> servizi relativi a immobili → luogo dell'immobile</li>
+            <li><strong>Art. 7-quinquies:</strong> servizi culturali, artistici, sportivi → luogo di svolgimento</li>
+            <li><strong>Art. 7-sexies:</strong> servizi di ristorazione, trasporto passeggeri → regole specifiche</li>
+            <li><strong>Art. 7-septies:</strong> servizi a privati extra-UE → non imponibili in Italia</li>
+            <li><strong>Intrastat servizi:</strong> obbligo ridotto dal 2022, ma verifica sempre le soglie aggiornate</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">⚠️</span>
+          <span class="topic-title">4.4 Sanzioni — D.Lgs. 471/1997</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <table class="mini-table sanzione-row">
+            <thead><tr><th>Violazione</th><th>Sanzione</th></tr></thead>
+            <tbody>
+              <tr><td>Cessione intracomunitaria non imponibile senza requisiti</td><td>50–200% IVA non applicata</td></tr>
+              <tr><td>Export senza prova di uscita (MRN) entro 90 giorni</td><td>50% del tributo</td></tr>
+              <tr><td>Intrastat omesso</td><td>Da 500€ a 1.000€ per modello</td></tr>
+              <tr><td>Intrastat infedele (dati errati)</td><td>Da 500€ a 1.000€ (ridotta se sanata)</td></tr>
+              <tr><td>Dichiarazione d'intento oltre il plafond</td><td>100% IVA non applicata</td></tr>
+              <tr><td>VIES non verificato (concorso in frode)</td><td>Fino a 100% IVA</td></tr>
+              <tr><td>Reverse charge omesso su acquisto UE</td><td>Da 250€ a 10.000€</td></tr>
+            </tbody>
+          </table>
+          <div class="info" style="margin-top:0.8rem">
+            <div class="info-title">🛡️ Esimenza — Buona fede documentata</div>
+            <p>Se il venditore ha fatto tutto il possibile per verificare i requisiti (VIES verificato, CMR raccolto, prove in archivio) ma è stato vittima di frode del cliente, può invocare la buona fede. Vedi Circ. AE 39/E/2011 e sentenza CGUE C-409/04 <em>Teleos</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🔍</span>
+          <span class="topic-title">4.5 Come Ragiona l'Agenzia delle Entrate</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Incrocio automatico Intrastat ↔ Fatture:</strong> il sistema AE confronta i dati Intrastat con le fatture emesse. Qualsiasi incongruenza scatta una segnalazione. È il primo e più frequente controllo.</li>
+            <li><strong>VIES retroattivo:</strong> l'AE può verificare se al momento della fatturazione la P.IVA era iscritta al VIES. Se non lo era e non hai prova alternativa → contestazione.</li>
+            <li><strong>Richiesta CMR:</strong> primo documento che viene richiesto in un controllo su cessioni intracomunitarie. Deve essere firmato in tutte le caselle rilevanti.</li>
+            <li><strong>EUROFISC:</strong> rete europea di scambio informazioni fiscali. Le P.IVA "a rischio" vengono segnalate tra gli Stati → se il tuo cliente è su EUROFISC, il rischio per te aumenta.</li>
+            <li><strong>Errori più frequenti contestati:</strong> CMR mancante · CMR non firmato dal destinatario · VIES non verificato · Intrastat incoerente con fatture · MRN senza "uscita confermata" · Prove insufficienti (solo 1 invece di 2)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">⚖️</span>
+          <span class="topic-title">4.6 Giurisprudenza CGUE — Sentenze Fondamentali</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>C-409/04 Teleos (2007):</strong> buona fede del venditore nelle cessioni intracomunitarie. Se il venditore ha agito in buona fede e il cliente ha falsificato i documenti → il venditore non perde la non imponibilità. Principio base della diligenza documentale.</li>
+            <li><strong>C-430/09 Euro Tyre (2010):</strong> attribuzione del trasporto nelle operazioni a catena. Il trasporto si attribuisce alla cessione in cui viene effettuata la decisione economica rilevante sul trasporto. Base delle regole Quick Fixes.</li>
+            <li><strong>C-245/04 EMAG (2006):</strong> nelle operazioni a catena solo UNA cessione può essere "intracomunitaria". Le altre sono nazionali. Principio fondamentale per le triangolazioni.</li>
+            <li><strong>C-273/11 Mecsek-Gabona (2012):</strong> il numero IVA non è condizione sostanziale di per sé, ma la sua assenza può essere indizio di frode. Poi superato dai Quick Fixes 2020 che lo rendono condizione sostanziale.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-panel">
+      <div class="panel-box">
+        <div class="panel-title">📚 Fonti Ufficiali — Livello 4</div>
+        <div class="source-item">
+          <div class="source-name">D.Lgs. 471/1997 — Sanzioni</div>
+          <a class="source-url" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471" target="_blank">normattiva.it → D.Lgs. 471/1997</a>
+          <div class="source-desc">Sanzioni tributarie IVA. Art. 7 (export), art. 11 (Intrastat).</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Circolare AE 39/E del 1/8/2011</div>
+          <a class="source-url" href="https://www.agenziaentrate.gov.it/portale/documents/20143/233439/Circolare_39E_2011.pdf" target="_blank">agenziaentrate.gov.it → Circ. 39/E/2011</a>
+          <div class="source-desc">Buona fede nelle cessioni intracomunitarie. Fondamentale per capire le esimenti.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">CGUE — Sentenza Teleos (C-409/04)</div>
+          <a class="source-url" href="https://curia.europa.eu/juris/liste.jsf?num=C-409/04" target="_blank">curia.europa.eu → C-409/04</a>
+          <div class="source-desc">Buona fede del cedente. Principio base per la diligenza documentale.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">CGUE — Sentenza Euro Tyre (C-430/09)</div>
+          <a class="source-url" href="https://curia.europa.eu/juris/liste.jsf?num=C-430/09" target="_blank">curia.europa.eu → C-430/09</a>
+          <div class="source-desc">Attribuzione del trasporto nelle operazioni a catena. Base dei Quick Fixes.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">CGUE — Sentenza EMAG (C-245/04)</div>
+          <a class="source-url" href="https://curia.europa.eu/juris/liste.jsf?num=C-245/04" target="_blank">curia.europa.eu → C-245/04</a>
+          <div class="source-desc">Una sola cessione intracomunitaria per catena. Principio per le triangolazioni.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Art. 41-ter DL 331/93 — testo vigente</div>
+          <a class="source-url" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1993-08-30;331" target="_blank">normattiva.it → DL 331/1993 → art. 41-ter</a>
+          <div class="source-desc">Operazioni a catena — Quick Fix recepito nella normativa italiana.</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">📝 Note personali</div>
+        <div style="padding:0.8rem">
+          <textarea class="note-area" id="note-l4" placeholder="Scrivi qui i tuoi appunti..." onblur="saveNote('l4')"></textarea>
+          <button class="save-note-btn" onclick="saveNote('l4')">Salva nota</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIVELLO 5 ===== -->
+<div id="l5" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <div class="level-hero">
+    <div>
+      <div class="level-badge" style="background:rgba(192,132,252,0.12);color:var(--l5);display:inline-flex;align-items:center;gap:0.4rem;font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:4px;margin-bottom:0.8rem;">Livello 5</div>
+      <h2>Padronanza & Professionalizzazione</h2>
+      <p>Settimane 11–14 · Workflow operativo · ViDA · Aggiornamento continuo · Carriera</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">⚙️</span>
+          <span class="topic-title">5.1 Workflow Operativo — Cessione Intra-UE</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <div class="code-block">CHECKLIST OPERATIVA — CESSIONE INTRACOMUNITARIA
+
+1. PRIMA DELLA VENDITA
+   □ Verifica VIES cliente → screenshot con data/ora/protocollo
+   □ Controllo territorio (è davvero UE IVA?) → mappa livello 1
+   □ Accordo commerciale: chi trasporta? → determina le prove da raccogliere
+
+2. EMISSIONE DOCUMENTI
+   □ Fattura: "non imponibile art. 41 co.1 DL 331/1993"
+   □ DDT con tutti i dati corretti
+   □ CMR compilato (mittente, destinatario, merce, peso, tratta)
+
+3. DURANTE IL TRASPORTO
+   □ Raccogliere prova 1: CMR firmato dal destinatario
+   □ Raccogliere prova 2: fattura trasportatore / tracking spedizione
+   □ Se trasporto acquirente: + dichiarazione scritta acquirente
+
+4. POST CONSEGNA
+   □ Verifica che CMR sia firmato in tutte le caselle rilevanti
+   □ Archiviare: fattura + CMR + prova 2 + screenshot VIES
+   □ Registrazione contabile fattura
+
+5. MENSILE
+   □ Compilazione INTRASTAT cessioni
+   □ Verifica coerenza fatture ↔ INTRASTAT
+   □ Eventuali rettifiche entro scadenza
+
+6. ARCHIVIAZIONE (10 anni)
+   □ Tutti i documenti collegati tra loro (fattura → CMR → VIES)</div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">⚙️</span>
+          <span class="topic-title">5.2 Workflow Operativo — Export Extra-UE</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <div class="code-block">CHECKLIST OPERATIVA — EXPORT EXTRA-UE
+
+1. PRIMA DELLA VENDITA
+   □ Identificare il paese di destinazione → mappa territori
+   □ Verificare se esistono accordi speciali (CH → EUR.1, NO → EUR.1)
+   □ Definire gli Incoterms → chi è l'esportatore doganale?
+   □ Verificare eventuali dazi e restrizioni all'export (dual use, ECCN, ecc.)
+
+2. DICHIARAZIONE DOGANALE
+   □ Ingaggiare spedizioniere doganale se non esportatore autorizzato
+   □ Fornire: fattura commerciale, packing list, valore merce
+   □ Ottenere il numero MRN dalla DAE
+
+3. DURANTE IL TRASPORTO
+   □ Monitorare stato MRN sul portale ADM
+   □ Raccogliere CMR / AWB / BL
+
+4. DOPO L'USCITA
+   □ Verificare "uscita confermata" sul portale ADM → stampare
+   □ Se uscita non confermata entro 30 giorni: avviare procedura art. 334 Reg. DA
+   □ TERMINE: 90 giorni dalla cessione per avere la prova
+
+5. ARCHIVIAZIONE (10 anni)
+   □ Fattura + DAE/bolletta + MRN con uscita confermata + CMR</div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">🌐</span>
+          <span class="topic-title">5.3 ViDA — VAT in the Digital Age (2025–2030)</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Cos'è ViDA:</strong> pacchetto di riforma IVA UE più importante degli ultimi 30 anni. Tre pilastri principali.</li>
+            <li><strong>Pilastro 1 — Fatturazione elettronica transfrontaliera (dal 2030):</strong> obbligo di e-invoicing per tutte le operazioni B2B intracomunitarie. Formato EN 16931 obbligatorio.</li>
+            <li><strong>Pilastro 2 — Reporting digitale in tempo reale (dal 2030):</strong> sostituzione di parte dell'INTRASTAT con trasmissione digitale delle transazioni all'Autorità fiscale entro 2 giorni dalla fattura.</li>
+            <li><strong>Pilastro 3 — Platform economy (dal 2025):</strong> le piattaforme digitali diventano "presunti fornitori" per determinate transazioni e devono raccogliere e versare l'IVA.</li>
+            <li><strong>Impatto pratico:</strong> chi lavora in questo settore deve già prepararsi: i sistemi aziendali dovranno integrarsi con i sistemi fiscali UE in tempo reale.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-icon">📡</span>
+          <span class="topic-title">5.4 Fonti per l'Aggiornamento Continuo</span>
+          <span class="topic-arrow">▶</span>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>EUR-Lex — News IVA:</strong> eur-lex.europa.eu → filtro materia "IVA" + anno corrente. Tutte le direttive e regolamenti non appena pubblicati.</li>
+            <li><strong>Agenzia Entrate — Circolari:</strong> agenziaentrate.gov.it → Normativa → Circolari. Da monitorare mensilmente.</li>
+            <li><strong>Commissione UE — VAT:</strong> ec.europa.eu/taxation_customs/vat → news, FAQ, guide operative aggiornate.</li>
+            <li><strong>Il Sole 24 Ore — IVA internazionale:</strong> abbonamento professionale. Aggiornamenti pratici e casi concreti.</li>
+            <li><strong>IBFD (International Bureau of Fiscal Documentation):</strong> ibfd.org → fonte accademica internazionale. Country Guides. Per livello avanzato/carriera.</li>
+            <li><strong>Fiscoetasse / Fiscomania:</strong> portali italiani specializzati. Utili per chiarimenti pratici e casi operativi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-panel">
+      <div class="panel-box">
+        <div class="panel-title">📚 Fonti — Livello 5</div>
+        <div class="source-item">
+          <div class="source-name">ViDA — Proposta Commissione UE</div>
+          <a class="source-url" href="https://ec.europa.eu/taxation_customs/taxation-1/value-added-tax-vat/vat-digital-age_en" target="_blank">ec.europa.eu → VAT in the Digital Age</a>
+          <div class="source-desc">Il futuro dell'IVA. Testi ufficiali, timeline, FAQ.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Commissione UE — VAT News</div>
+          <a class="source-url" href="https://ec.europa.eu/taxation_customs/taxation-1/value-added-tax-vat_en" target="_blank">ec.europa.eu → Taxation → VAT</a>
+          <div class="source-desc">Hub centrale IVA UE. Guide, news, procedure, FAQ operative.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">Agenzia Entrate — Circolari</div>
+          <a class="source-url" href="https://www.agenziaentrate.gov.it/portale/web/guest/normativa-e-prassi/circolari" target="_blank">agenziaentrate.gov.it → Circolari</a>
+          <div class="source-desc">Fonte primaria per prassi italiana. Monitorare mensilmente.</div>
+        </div>
+        <div class="source-item">
+          <div class="source-name">IBFD — Fiscalità Internazionale</div>
+          <a class="source-url" href="https://www.ibfd.org" target="_blank">ibfd.org</a>
+          <div class="source-desc">Fonte accademica internazionale. Country Guides VAT. Per livello avanzato.</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">📝 Note personali</div>
+        <div style="padding:0.8rem">
+          <textarea class="note-area" id="note-l5" placeholder="Scrivi qui i tuoi appunti..." onblur="saveNote('l5')"></textarea>
+          <button class="save-note-btn" onclick="saveNote('l5')">Salva nota</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FONTI UFFICIALI ===== -->
+<div id="fonti" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <h2 style="font-family:'Fraunces',serif;font-size:1.6rem;margin-bottom:0.3rem;">Tutte le Fonti Ufficiali</h2>
+  <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">30+ riferimenti organizzati per categoria</p>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterFonti('all', this)">Tutte</button>
+    <button class="filter-btn" onclick="filterFonti('ue', this)">Normativa UE</button>
+    <button class="filter-btn" onclick="filterFonti('it', this)">Normativa Italiana</button>
+    <button class="filter-btn" onclick="filterFonti('dogane', this)">Dogane</button>
+    <button class="filter-btn" onclick="filterFonti('giuris', this)">Giurisprudenza</button>
+    <button class="filter-btn" onclick="filterFonti('pratica', this)">Guide Pratiche</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;" id="fonti-grid">
+
+    <div class="panel-box fonte-item" data-cat="ue">
+      <div class="panel-title">🇪🇺 Direttiva 2006/112/CE</div>
+      <div class="source-item"><div class="source-name">Testo consolidato al 01/01/2025</div><a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:02006L0112-20250101" target="_blank">eur-lex.europa.eu → CELEX:02006L0112</a><div class="source-desc">La fonte primaria dell'IVA europea. 476 articoli. Da studiare almeno i Titoli I, IV, IX (esenzioni).</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="ue">
+      <div class="panel-title">🇪🇺 Reg. UE 282/2011 + art. 45-bis</div>
+      <div class="source-item"><div class="source-name">Regolamento di esecuzione</div><a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R0282" target="_blank">eur-lex.europa.eu → CELEX:32011R0282</a><div class="source-desc">Applicazione diretta. Art. 45-bis: le prove di trasporto standardizzate.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="ue">
+      <div class="panel-title">🇪🇺 Reg. UE 2018/1912 (Quick Fixes)</div>
+      <div class="source-item"><div class="source-name">Modifiche al Reg. 282/2011</div><a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32018R1912" target="_blank">eur-lex.europa.eu → CELEX:32018R1912</a><div class="source-desc">Introduce art. 45-bis, art. 17-bis (call-off stock), art. 36-bis (catena). In vigore dal 1/1/2020.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="ue">
+      <div class="panel-title">🇪🇺 Codice Doganale UE — Reg. 952/2013</div>
+      <div class="source-item"><div class="source-name">CDU e Regolamenti applicativi</div><a class="source-url" href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32013R0952" target="_blank">eur-lex.europa.eu → CELEX:32013R0952</a><div class="source-desc">CDU + Reg. DA 2015/2446 + Reg. IA 2015/2447. La triade del diritto doganale UE.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="it">
+      <div class="panel-title">🇮🇹 DPR 633/1972 — IVA</div>
+      <div class="source-item"><div class="source-name">Testo vigente coordinato</div><a class="source-url" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633" target="_blank">normattiva.it → DPR 633/1972</a><div class="source-desc">Art. 8 (export), Art. 7-ter/quater/quinquies/sexies/septies (territorialità servizi), Art. 17 co.3 (rappresentante fiscale).</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="it">
+      <div class="panel-title">🇮🇹 DL 331/1993 — Intracomunitario</div>
+      <div class="source-item"><div class="source-name">Testo vigente coordinato</div><a class="source-url" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1993-08-30;331" target="_blank">normattiva.it → DL 331/1993</a><div class="source-desc">Art. 38–42 (acquisti), Art. 41 (cessioni), Art. 41-bis (call-off), Art. 41-ter (catena), Art. 50-bis (depositi IVA).</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="it">
+      <div class="panel-title">🇮🇹 D.Lgs. 471/1997 — Sanzioni</div>
+      <div class="source-item"><div class="source-name">Sanzioni tributarie IVA</div><a class="source-url" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471" target="_blank">normattiva.it → D.Lgs. 471/1997</a><div class="source-desc">Art. 7 (export/intracomunitarie), Art. 11 (Intrastat). Aggiornato da D.Lgs. 87/2024.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="it">
+      <div class="panel-title">🇮🇹 Circolare AE 12/E/2020</div>
+      <div class="source-item"><div class="source-name">Quick Fixes — Chiarimenti ufficiali</div><a class="source-url" href="https://www.agenziaentrate.gov.it/portale/web/guest/schede/iva/operazioni-intracomunitarie" target="_blank">agenziaentrate.gov.it → Operazioni intracomunitarie</a><div class="source-desc">Chiarimenti AE sui Quick Fixes. Da leggere integralmente. Fondamentale per l'applicazione pratica.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="it">
+      <div class="panel-title">🇮🇹 Circolare AE 39/E/2011</div>
+      <div class="source-item"><div class="source-name">Buona fede nelle cessioni intra-UE</div><a class="source-url" href="https://www.agenziaentrate.gov.it" target="_blank">agenziaentrate.gov.it → Circolari → 39/E/2011</a><div class="source-desc">Esimenti per il venditore che ha agito in buona fede. Fondamentale per capire i limiti della responsabilità.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="dogane">
+      <div class="panel-title">🛃 Agenzia Dogane — ADM</div>
+      <div class="source-item"><div class="source-name">Portale operatore doganale</div><a class="source-url" href="https://www.adm.gov.it/portale/dogane/operatore" target="_blank">adm.gov.it → Dogane → Operatore</a><div class="source-desc">INTRASTAT, export, import, MRN, AIDA. La fonte centrale per tutto quello che riguarda le dogane italiane.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="dogane">
+      <div class="panel-title">🛃 VIES — Verifica P.IVA UE</div>
+      <div class="source-item"><div class="source-name">Sistema europeo di verifica</div><a class="source-url" href="https://ec.europa.eu/taxation_customs/vies/" target="_blank">ec.europa.eu/taxation_customs/vies</a><div class="source-desc">Verifica in tempo reale della validità di qualsiasi P.IVA UE. Conservare sempre lo screenshot.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="dogane">
+      <div class="panel-title">🇨🇭 Verifica P.IVA Svizzera</div>
+      <div class="source-item"><div class="source-name">Registro IDI Confederazione</div><a class="source-url" href="https://www.uid.admin.ch/search.aspx" target="_blank">uid.admin.ch → Registro IDI</a><div class="source-desc">Alternativa al VIES per operatori svizzeri. Verifica numero di identificazione IDI.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="giuris">
+      <div class="panel-title">⚖️ CGUE — C-409/04 Teleos</div>
+      <div class="source-item"><div class="source-name">Buona fede del cedente</div><a class="source-url" href="https://curia.europa.eu/juris/liste.jsf?num=C-409/04" target="_blank">curia.europa.eu → C-409/04</a><div class="source-desc">Se il venditore ha agito in buona fede e la frode è del cliente, non perde la non imponibilità. Sentenza fondamentale.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="giuris">
+      <div class="panel-title">⚖️ CGUE — C-430/09 Euro Tyre</div>
+      <div class="source-item"><div class="source-name">Attribuzione trasporto — catene</div><a class="source-url" href="https://curia.europa.eu/juris/liste.jsf?num=C-430/09" target="_blank">curia.europa.eu → C-430/09</a><div class="source-desc">Il trasporto si attribuisce alla cessione in cui avviene la decisione economica. Base dei Quick Fixes.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="giuris">
+      <div class="panel-title">⚖️ CGUE — C-245/04 EMAG</div>
+      <div class="source-item"><div class="source-name">Una sola cessione intracomunitaria per catena</div><a class="source-url" href="https://curia.europa.eu/juris/liste.jsf?num=C-245/04" target="_blank">curia.europa.eu → C-245/04</a><div class="source-desc">Nelle catene solo una cessione è intracomunitaria. Le altre sono cessioni nazionali. Principio base per triangolazioni.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="pratica">
+      <div class="panel-title">📘 Your Europe — Commissione UE</div>
+      <div class="source-item"><div class="source-name">Guide operative per aziende</div><a class="source-url" href="https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_it.htm" target="_blank">europa.eu/youreurope/business/taxation/vat</a><div class="source-desc">Guide pratiche IVA per operatori. Tabella aliquote per paese. Ottimo punto di partenza.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="pratica">
+      <div class="panel-title">📘 Dipartimento Finanze — IVA UE</div>
+      <div class="source-item"><div class="source-name">Raccolta normativa italiana e UE</div><a class="source-url" href="https://www.finanze.gov.it/it/Fiscalita-dellUnione-europea-e-internazionale/" target="_blank">finanze.gov.it → Fiscalità UE</a><div class="source-desc">Tutti i riferimenti normativi con link ufficiali. Aggiornato dal Ministero.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="pratica">
+      <div class="panel-title">📘 Incoterms 2020 — ICC</div>
+      <div class="source-item"><div class="source-name">International Chamber of Commerce</div><a class="source-url" href="https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/" target="_blank">iccwbo.org → Incoterms 2020</a><div class="source-desc">Testo ufficiale. Per ogni clausola: chi trasporta, chi è esportatore doganale, dove passa il rischio.</div></div>
+    </div>
+
+    <div class="panel-box fonte-item" data-cat="pratica">
+      <div class="panel-title">📘 ViDA — IVA Digitale UE</div>
+      <div class="source-item"><div class="source-name">VAT in the Digital Age</div><a class="source-url" href="https://ec.europa.eu/taxation_customs/taxation-1/value-added-tax-vat/vat-digital-age_en" target="_blank">ec.europa.eu → VAT Digital Age</a><div class="source-desc">Il futuro del sistema IVA. Fatturazione elettronica transfrontaliera, reporting digitale 2025–2030.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GLOSSARIO ===== -->
+<div id="glossario" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <h2 style="font-family:'Fraunces',serif;font-size:1.6rem;margin-bottom:0.3rem;">Glossario Termini Chiave</h2>
+  <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Definizioni operative + riferimento normativo</p>
+
+  <div class="glossary-grid">
+    <div class="gloss-card"><div class="gloss-term">Cessione intracomunitaria</div><div class="gloss-def">Vendita di beni da soggetto passivo italiano a soggetto passivo UE in altro Stato membro, con trasporto fisico della merce. Non imponibile IVA in Italia.</div><span class="gloss-ref">Art. 41 DL 331/1993</span></div>
+    <div class="gloss-card"><div class="gloss-term">Acquisto intracomunitario</div><div class="gloss-def">Acquisto di beni da fornitore UE con trasporto verso l'Italia. L'italiano applica IVA italiana tramite reverse charge (autofattura o integrazione).</div><span class="gloss-ref">Art. 38 DL 331/1993</span></div>
+    <div class="gloss-card"><div class="gloss-term">Non imponibilità</div><div class="gloss-def">Operazione fuori campo IVA ma che mantiene il diritto alla detrazione dell'IVA a monte. Diversa dall'esenzione che non dà diritto alla detrazione.</div><span class="gloss-ref">Art. 19 DPR 633/1972</span></div>
+    <div class="gloss-card"><div class="gloss-term">VIES</div><div class="gloss-def">VAT Information Exchange System. Sistema UE di verifica della validità delle partite IVA di altri Stati UE. Obbligo di verifica prima di ogni fattura intracomunitaria.</div><span class="gloss-ref">Reg. UE 2018/1912</span></div>
+    <div class="gloss-card"><div class="gloss-term">MRN</div><div class="gloss-def">Movement Reference Number. Numero univoco generato dalla dichiarazione doganale di export. L'uscita confermata del MRN è la prova principale dell'export per art. 8 DPR 633/72.</div><span class="gloss-ref">Art. 8 DPR 633/1972</span></div>
+    <div class="gloss-card"><div class="gloss-term">Quick Fixes</div><div class="gloss-def">4 misure normative in vigore dal 1/1/2020: prove di trasporto standardizzate, VIES come condizione sostanziale, call-off stock, triangolazioni semplificate.</div><span class="gloss-ref">Reg. UE 2018/1912</span></div>
+    <div class="gloss-card"><div class="gloss-term">Call-off stock</div><div class="gloss-def">Merce trasportata in altro Stato UE e stoccata presso il cliente in attesa di essere "chiamata" (prelevata). Regime speciale che evita identificazione IVA nello Stato di destinazione.</div><span class="gloss-ref">Art. 41-bis DL 331/1993</span></div>
+    <div class="gloss-card"><div class="gloss-term">Triangolazione semplificata</div><div class="gloss-def">Operazione A→B→C con tutti e 3 in paesi UE diversi. B (il soggetto intermedio) usa la semplificazione: non si identifica nel paese di C e C applica il reverse charge.</div><span class="gloss-ref">Art. 40 co.2 DL 331/1993</span></div>
+    <div class="gloss-card"><div class="gloss-term">Plafond IVA</div><div class="gloss-def">Limite entro cui un esportatore abituale può acquistare/importare senza IVA. Pari al volume di operazioni non imponibili dell'anno precedente.</div><span class="gloss-ref">Art. 1 DL 746/1983</span></div>
+    <div class="gloss-card"><div class="gloss-term">Dichiarazione d'intento</div><div class="gloss-def">Documento che l'esportatore abituale invia al fornitore (e telematicamente all'AE) per acquistare senza IVA. Il fornitore deve verificarla prima di emettere fattura senza IVA.</div><span class="gloss-ref">Art. 1 co.1 DL 746/1983</span></div>
+    <div class="gloss-card"><div class="gloss-term">Reverse charge</div><div class="gloss-def">Meccanismo per cui l'acquirente diventa debitore dell'IVA invece del fornitore. Usato negli acquisti intracomunitari e nei servizi B2B ricevuti dall'estero.</div><span class="gloss-ref">Art. 17 DPR 633/1972</span></div>
+    <div class="gloss-card"><div class="gloss-term">Rappresentante fiscale</div><div class="gloss-def">Soggetto residente in Italia che rappresenta un operatore non residente ai fini IVA. Obbligatorio per operatori extra-UE senza stabilimento che effettuano operazioni in Italia.</div><span class="gloss-ref">Art. 17 co.3 DPR 633/1972</span></div>
+    <div class="gloss-card"><div class="gloss-term">Deposito IVA</div><div class="gloss-def">Magazzino autorizzato dove le merci sono in sospensione IVA. Le operazioni nel deposito sono non imponibili. L'IVA è dovuta solo all'estrazione per uso interno.</div><span class="gloss-ref">Art. 50-bis DL 331/1993</span></div>
+    <div class="gloss-card"><div class="gloss-term">Intrastat</div><div class="gloss-def">Dichiarazione statistica sulle operazioni intracomunitarie di beni. Presentata periodicamente all'Agenzia Dogane. L'AE la incrocia con le fatture per individuare incongruenze.</div><span class="gloss-ref">Reg. UE 2019/2152</span></div>
+    <div class="gloss-card"><div class="gloss-term">EUROFISC</div><div class="gloss-def">Rete europea di funzionari fiscali che si scambiano informazioni per combattere le frodi IVA. Le P.IVA "a rischio" vengono segnalate tra gli Stati. Monitorare i propri clienti.</div><span class="gloss-ref">Reg. UE 904/2010</span></div>
+    <div class="gloss-card"><div class="gloss-term">CMR</div><div class="gloss-def">Lettera di vettura internazionale per il trasporto su strada. Documento principale nelle prove di trasporto. Deve essere firmato dal mittente, vettore e destinatario.</div><span class="gloss-ref">Reg. UE 2018/1912 art. 45-bis</span></div>
+    <div class="gloss-card"><div class="gloss-term">ViDA</div><div class="gloss-def">VAT in the Digital Age. Riforma IVA UE 2025–2030. Tre pilastri: e-invoicing transfrontaliero, reporting digitale in tempo reale, platform economy. Il futuro del sistema.</div><span class="gloss-ref">COM(2022)701 final</span></div>
+    <div class="gloss-card"><div class="gloss-term">Esportatore abituale</div><div class="gloss-def">Chi nell'anno precedente ha effettuato cessioni non imponibili per almeno il 10% del volume d'affari. Ha diritto al plafond per acquistare/importare senza IVA.</div><span class="gloss-ref">Art. 1 DL 746/1983</span></div>
+  </div>
+</div>
+
+<!-- ===== CARRIERA ===== -->
+<div id="carriera" class="section">
+  <button class="back-btn" onclick="showSection('overview')">← Panoramica</button>
+  <h2 style="font-family:'Fraunces',serif;font-size:1.6rem;margin-bottom:0.3rem;">Percorso di Carriera</h2>
+  <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Da riferimento aziendale a specialista professionale</p>
+
+  <div class="career-grid">
+    <div class="career-card">
+      <div class="career-level-badge">Fase 1 — 3–4 mesi</div>
+      <div class="career-title">Studio autonomo</div>
+      <div class="career-time">Questo piano di studio · TK Home Solutions</div>
+      <ul class="career-roles">
+        <li>Riferimento interno per operazioni intra-UE</li>
+        <li>Gestione INTRASTAT e VIES</li>
+        <li>Supporto su casi complessi (triangolazioni)</li>
+        <li>Audit trail documentale</li>
+      </ul>
+    </div>
+    <div class="career-card">
+      <div class="career-level-badge">Fase 2 — 6–12 mesi</div>
+      <div class="career-title">Formazione avanzata</div>
+      <div class="career-time">Master / Corsi specializzati</div>
+      <ul class="career-roles">
+        <li>Master IVA internazionale (Il Sole 24 Ore)</li>
+        <li>Corsi IPSOA / SDA Bocconi</li>
+        <li>Seminari Agenzia Dogane</li>
+        <li>Corso IBFD (in inglese)</li>
+      </ul>
+    </div>
+    <div class="career-card">
+      <div class="career-level-badge">Fase 3 — 1–2 anni</div>
+      <div class="career-title">Specializzazione</div>
+      <div class="career-time">Ruoli junior specializzati</div>
+      <ul class="career-roles">
+        <li>VAT Specialist</li>
+        <li>EU VAT Specialist</li>
+        <li>Trade Compliance Specialist</li>
+        <li>Import/Export Specialist</li>
+      </ul>
+    </div>
+    <div class="career-card">
+      <div class="career-level-badge">Fase 4 — 3–5 anni</div>
+      <div class="career-title">Ruoli Senior</div>
+      <div class="career-time">Esperienza diretta accumulata</div>
+      <ul class="career-roles">
+        <li>VAT Manager</li>
+        <li>Head of Tax Compliance</li>
+        <li>Global Trade Compliance Manager</li>
+        <li>EU VAT & Trade Compliance Manager</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;">
+    <div class="panel-box">
+      <div class="panel-title">📚 Libri di Riferimento Pratici</div>
+      <div class="source-item">
+        <div class="source-name">IVA nelle operazioni con l'estero — SEAC</div>
+        <div class="source-desc">Aggiornato annualmente. La "bibbia" pratica italiana per operatori. Struttura completa con esempi operativi per ogni casistica.</div>
+      </div>
+      <div class="source-item">
+        <div class="source-name">Guida alle operazioni intracomunitarie — Il Sole 24 Ore</div>
+        <div class="source-desc">Aggiornamento frequente. Casi pratici, modulistica, esempi reali di contestazioni AE.</div>
+      </div>
+      <div class="source-item">
+        <div class="source-name">Il sistema IVA — Manuale per specialisti — IBFD</div>
+        <div class="source-desc">Livello avanzato. In inglese. Per chi punta a ruoli internazionali o certificazione IBFD.</div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-title">🎓 Certificazioni Riconosciute</div>
+      <div class="source-item">
+        <div class="source-name">IBFD — International VAT Certificate</div>
+        <a class="source-url" href="https://www.ibfd.org/training" target="_blank">ibfd.org/training</a>
+        <div class="source-desc">Certificazione internazionale. Riconosciuta a livello europeo. Percorso online + esame.</div>
+      </div>
+      <div class="source-item">
+        <div class="source-name">Scuola di Formazione IPSOA</div>
+        <a class="source-url" href="https://www.ipsoa.it/formazione" target="_blank">ipsoa.it/formazione</a>
+        <div class="source-desc">Corsi IVA internazionale, fiscalità d'impresa, operazioni con l'estero.</div>
+      </div>
+      <div class="source-item">
+        <div class="source-name">SDA Bocconi — Fiscalità d'Impresa</div>
+        <a class="source-url" href="https://www.sdabocconi.it" target="_blank">sdabocconi.it</a>
+        <div class="source-desc">Executive education. Percorsi specializzati IVA internazionale e trade compliance.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info" style="margin-top:1rem">
+    <div class="info-title">💡 Consiglio strategico — Il diario dei casi reali</div>
+    <p>Sei in stage da TK Home Solutions: ogni fattura intracomunitaria che gestisci è un caso pratico reale. Tieni un <strong>diario dei casi</strong> — una cartella con i casi che incontri in azienda, annotando quale norma si applica e perché. Tra 6 mesi avrai un portfolio di esperienza pratica che vale più di qualsiasi corso. E potrai usarlo come dimostrazione concreta delle tue competenze in un colloquio.</p>
+  </div>
+</div>
+
+</main>
+
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────
+const state = {
+  weeks: JSON.parse(localStorage.getItem('iva_weeks') || '{}'),
+  checks: JSON.parse(localStorage.getItem('iva_checks') || '{}'),
+  notes: JSON.parse(localStorage.getItem('iva_notes') || '{}'),
+};
+
+// ─── NAVIGATION ──────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const map = {overview:0,l1:1,l2:2,l3:3,l4:4,l5:5,fonti:6,glossario:7,carriera:8};
+  if(map[id] !== undefined) tabs[map[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── TOPICS ACCORDION ────────────────────────────────────
+function toggleTopic(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  // close all in same block
+  body.classList.toggle('open', !isOpen);
+  header.classList.toggle('open', !isOpen);
+}
+
+// ─── CHECKLIST ───────────────────────────────────────────
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  saveState();
+  updateProgress();
+}
+
+// ─── WEEKS ───────────────────────────────────────────────
+function toggleWeek(btn, key) {
+  const done = !state.weeks[key];
+  state.weeks[key] = done;
+  btn.classList.toggle('done', done);
+  btn.textContent = done ? '✓ Fatto' : 'Completa';
+  localStorage.setItem('iva_weeks', JSON.stringify(state.weeks));
+  updateProgress();
+}
+
+// ─── NOTES ───────────────────────────────────────────────
+function saveNote(level) {
+  const ta = document.getElementById('note-' + level);
+  if (!ta) return;
+  state.notes[level] = ta.value;
+  localStorage.setItem('iva_notes', JSON.stringify(state.notes));
+}
+
+function loadNotes() {
+  Object.keys(state.notes).forEach(k => {
+    const ta = document.getElementById('note-' + k);
+    if (ta) ta.value = state.notes[k];
+  });
+}
+
+// ─── PROGRESS ────────────────────────────────────────────
+function updateProgress() {
+  const totalWeeks = 8;
+  const doneWeeks = Object.values(state.weeks).filter(Boolean).length;
+  const pct = Math.round((doneWeeks / totalWeeks) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('done-count').textContent = doneWeeks;
+}
+
+function restoreWeeks() {
+  const btns = document.querySelectorAll('.complete-btn');
+  const keys = ['w1','w2','w3','w4','w5','w6','w7','w8'];
+  btns.forEach((btn, i) => {
+    const key = keys[i];
+    if (state.weeks[key]) {
+      btn.classList.add('done');
+      btn.textContent = '✓ Fatto';
+    }
+  });
+}
+
+// ─── FILTER FONTI ────────────────────────────────────────
+function filterFonti(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.fonte-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// ─── SAVE STATE ──────────────────────────────────────────
+function saveState() {
+  const items = document.querySelectorAll('.checklist-item');
+  const checks = {};
+  items.forEach((item, i) => {
+    checks[i] = item.classList.contains('checked');
+  });
+  localStorage.setItem('iva_checks', JSON.stringify(checks));
+}
+
+function restoreChecks() {
+  const items = document.querySelectorAll('.checklist-item');
+  const savedChecks = JSON.parse(localStorage.getItem('iva_checks') || '{}');
+  items.forEach((item, i) => {
+    if (savedChecks[i]) item.classList.add('checked');
+  });
+}
+
+// ─── INIT ────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  restoreWeeks();
+  restoreChecks();
+  loadNotes();
+  updateProgress();
+});
+</script>
+</body>
+</html>
